@@ -82,18 +82,29 @@ void Cave::draw(sf::RenderWindow& window, int pixelsPerCell)
         {
             string textureName;
             int value = caveBuffer.get(i, j);
-            if (value == 1)
-            {
+            /*if (value == 1)
+            {*/
                 textureName = "0000";
-                if (i + 1 < nx && j + 1 < ny && caveBuffer.get(i, j + 1) == 0 && caveBuffer.get(i + 1, j) == 0)
+                if (i + 1 < nx && j + 1 < ny && caveBuffer.get(i + 1, j + 1) == 1)
+                    textureName[2] = '1';
+                if (caveBuffer.get(i, j) == 1)
+                    textureName[0] = '1';
+                if (j + 1 < ny && caveBuffer.get(i, j + 1) == 1)
+                    textureName[3] = '1';
+                if (i + 1 < nx && caveBuffer.get(i + 1, j) == 1)
+                    textureName[1] = '1';
+
+
+
+                /*if (i + 1 < nx && j + 1 < ny && caveBuffer.get(i, j + 1) == 0 && caveBuffer.get(i + 1, j) == 0)
                     textureName[2] = '1';
                 if (i - 1 >= 0 && j - 1 >= 0 && caveBuffer.get(i, j - 1) == 0 && caveBuffer.get(i - 1, j) == 0)
                     textureName[0] = '1';
                 if (i - 1 >= 0 && j + 1 < ny && caveBuffer.get(i, j + 1) == 0 && caveBuffer.get(i - 1, j) == 0)
                     textureName[3] = '1';
                 if (i + 1 < nx && j - 1 >= 0 && caveBuffer.get(i, j - 1) == 0 && caveBuffer.get(i + 1, j) == 0)
-                    textureName[1] = '1';
-            }
+                    textureName[1] = '1';*/
+            /*}
             else
             {
                 textureName = "1111";
@@ -105,7 +116,7 @@ void Cave::draw(sf::RenderWindow& window, int pixelsPerCell)
                     textureName[3] = '0';
                 if (i + 1 < nx && j - 1 >= 0 && caveBuffer.get(i, j - 1) == 1 && caveBuffer.get(i + 1, j) == 1)
                     textureName[1] = '0';
-            }
+            }*/
 
             sf::Sprite spr(TextureManager::instance().getSprite(textureName));
             spr.setScale(sf::Vector2f((float)pixelsPerCell / 32, (float)pixelsPerCell / 32));
